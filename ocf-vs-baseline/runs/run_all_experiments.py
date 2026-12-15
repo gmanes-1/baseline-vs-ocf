@@ -1,10 +1,9 @@
-"""Run the original supplementary-model workflow and the Monk benchmark.
+"""Run the original supplementary-model and OCF workflow on the UCI datasets.
 
 Run from any directory:
     python /path/to/ocf-vs-baseline/runs/run_all_experiments.py
 
-The UCI workflow requires KRML_DATASETS to point to the processed dataset
-root. The bundled Monk experiment does not require that environment variable.
+Set KRML_DATASETS to the processed UCI dataset root before running.
 """
 import argparse
 import os
@@ -28,7 +27,6 @@ def main():
     parser.add_argument("--skip-sampling", action="store_true")
     parser.add_argument("--skip-existing-models", action="store_true")
     parser.add_argument("--skip-ocf", action="store_true")
-    parser.add_argument("--skip-monk", action="store_true")
     parser.add_argument("--skip-plots", action="store_true")
     parser.add_argument("--all-plots", action="store_true",
                         help="Also create scatter and box plots.")
@@ -46,12 +44,10 @@ def main():
     if not args.skip_ocf:
         run_stage("Create OCFs for training samplings", "createOCFsfortrainingsets.py")
         run_stage("Test OCF", "runtests.py")
-    if not args.skip_monk:
-        run_stage("Run Monk 1/2/3 benchmark", "run_monk_experiment.py")
     if not args.skip_plots:
         run_stage("Construct comparison plots", "construct_plots.py",
                   ["--all-plots"] if args.all_plots else None)
-    print("\nAll requested stages completed.", flush=True)
+    print("\nAll requested UCI stages completed.", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Single implementation of the symbolic MONK DNF Baseline learner."""
+"""Standalone symbolic DNF Baseline learner."""
 
 from itertools import combinations
 
